@@ -66,3 +66,4 @@ python -m bus_eta_predict.cli track-replay --summary-only
 3. [저장한 도착정보를 다시 실험하기 — 정규화와 오프라인 재생](/posts/bus-eta-03-normalization-replay/)
 4. **차량 ID 없이 버스 관측을 연결하는 방법** — 현재 글
 5. [같은 버스 관측을 3초와 2초로 재생하면 무엇이 달라질까?](/posts/bus-eta-05-tracking-evaluation/)
+6. [두 버스의 도착정보가 같아지면 한 대로 봐도 될까?](/posts/bus-eta-06-ambiguous-observations/)
