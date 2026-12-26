@@ -130,3 +130,4 @@ HTTP 요청이 성공했어도 응답 본문에 인증 오류나 서비스 오�
 4. [차량 ID 없이 버스 관측을 연결하는 방법](/posts/bus-eta-04-vehicle-tracking/)
 5. [같은 버스 관측을 3초와 2초로 재생하면 무엇이 달라질까?](/posts/bus-eta-05-tracking-evaluation/)
 6. [두 버스의 도착정보가 같아지면 한 대로 봐도 될까?](/posts/bus-eta-06-ambiguous-observations/)
+7. [도착정보에서 사라진 버스는 언제까지 기다릴까?](/posts/bus-eta-07-observation-gap/)
