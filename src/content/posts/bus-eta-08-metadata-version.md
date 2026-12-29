@@ -55,3 +55,4 @@ A에서 C까지 남은 정류장 수는 여전히 두 개다. 그런데 계산�
 7. [도착정보에서 사라진 버스는 언제까지 기다릴까?](/posts/bus-eta-07-observation-gap/)
 8. **정류장 목록이 바뀌면 버스는 한 칸 앞으로 갈까?** — 현재 글
 9. [10초 만에 버스가 다섯 정류장을 건너뛰었다면?](/posts/bus-eta-09-position-jumps/)
+10. [세 번 관측한 버스가 아직 임시 상태인 이유](/posts/bus-eta-10-tracking-evidence/)
