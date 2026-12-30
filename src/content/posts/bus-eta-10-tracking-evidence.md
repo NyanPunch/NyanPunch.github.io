@@ -54,3 +54,4 @@ cover: "/images/bus-eta.svg"
 8. [정류장 목록이 바뀌면 버스는 한 칸 앞으로 갈까?](/posts/bus-eta-08-metadata-version/)
 9. [10초 만에 버스가 다섯 정류장을 건너뛰었다면?](/posts/bus-eta-09-position-jumps/)
 10. **세 번 관측한 버스가 아직 임시 상태인 이유** — 현재 글
+11. [20초 차이로 도착한다는데 왜 몰림 후보가 아닐까?](/posts/bus-eta-11-bunching-candidates/)
