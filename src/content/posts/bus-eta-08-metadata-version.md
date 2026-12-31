@@ -57,3 +57,4 @@ A에서 C까지 남은 정류장 수는 여전히 두 개다. 그런데 계산�
 9. [10초 만에 버스가 다섯 정류장을 건너뛰었다면?](/posts/bus-eta-09-position-jumps/)
 10. [세 번 관측한 버스가 아직 임시 상태인 이유](/posts/bus-eta-10-tracking-evidence/)
 11. [20초 차이로 도착한다는데 왜 몰림 후보가 아닐까?](/posts/bus-eta-11-bunching-candidates/)
+12. [10초 간격으로는 부족한 호출 예산, 11초라면?](/posts/bus-eta-12-collection-plan/)
