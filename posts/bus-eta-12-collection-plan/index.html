@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="ko"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>천안 버스 ETA 프로젝트 ⑫ — 10초 간격으로는 부족한 호출 예산, 11초라면? | NyanPunch</title><meta name="description" content="정류장 두 곳을 10분 동안 조회하는 계획을 세우고, 페이지 수와 재시도 설정에 따라 최대 호출량이 120회에서 480회까지 바뀌는 과정을 확인했습니다."><link rel="canonical" href="https://nyanpunch.github.io/posts/bus-eta-12-collection-plan/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="NyanPunch RSS" href="/rss.xml"><meta property="og:title" content="천안 버스 ETA 프로젝트 ⑫ — 10초 간격으로는 부족한 호출 예산, 11초라면? | NyanPunch"><meta property="og:description" content="정류장 두 곳을 10분 동안 조회하는 계획을 세우고, 페이지 수와 재시도 설정에 따라 최대 호출량이 120회에서 480회까지 바뀌는 과정을 확인했습니다."><meta property="og:url" content="https://nyanpunch.github.io/posts/bus-eta-12-collection-plan/"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="NyanPunch"><meta property="og:type" content="article"><meta property="og:image" content="https://nyanpunch.github.io/images/og.png"><meta name="twitter:card" content="summary_large_image"><meta property="article:published_time" content="2026-12-31T00:00:00.000Z"><meta name="theme-color" content="#ffffff"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme') || 'light'}catch{}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"천안 버스 ETA 프로젝트 ⑫ — 10초 간격으로는 부족한 호출 예산, 11초라면?","description":"정류장 두 곳을 10분 동안 조회하는 계획을 세우고, 페이지 수와 재시도 설정에 따라 최대 호출량이 120회에서 480회까지 바뀌는 과정을 확인했습니다.","datePublished":"2026-12-31T00:00:00.000Z","author":{"@type":"Person","name":"NyanPunch","url":"https://nyanpunch.github.io/about/"},"mainEntityOfPage":"https://nyanpunch.github.io/posts/bus-eta-12-collection-plan/","keywords":"bus-eta-predict, TAGO, 데이터 수집, 호출 예산"}</script><link rel="stylesheet" href="/_astro/about.BjtqbOvF.css"></head> <body> <a class="skip-link" href="#main">본문 바로가기</a> <header class="site-header shell"> <a href="/" class="brand" aria-label="NyanPunch 홈"><span class="brand-cat"><svg viewBox="0 0 80 70" fill="none" aria-hidden="true"><path d="M14 29 17 6l18 16h13L64 7l3 25c16 30-3 34-27 34S2 53 14 29Z" fill="var(--surface)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path><path d="m48 22 16-15 3 25-16-2Z" fill="#96b8a6"></path><path d="m27 39 1 1m24-1 1 1M37 48l4 3 4-3M41 51v4m-23-9L3 43m15 9L2 55m60-9 15-3m-15 9 16 3" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path><ellipse cx="25" cy="48" rx="5" ry="2.5" fill="#dbe9df"></ellipse><ellipse cx="56" cy="48" rx="5" ry="2.5" fill="#dbe9df"></ellipse></svg></span><span>NyanPunch<span class="brand-dot">.</span></span></a> <nav class="main-nav" aria-label="주 메뉴"><a href="/" class="active" aria-current="page">블로그</a><a href="/projects/">프로젝트</a><a href="/about/">소개</a></nav> <div class="header-actions"><a class="icon-button" href="/posts/?search=1" aria-label="글 검색"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-5.2-5.2M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0"></path></svg></a><button id="theme-toggle" class="icon-button" aria-label="다크 모드 켜기" aria-pressed="false"><span class="moon-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z"></path></svg></span><span class="sun-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0"></path></svg></span></button></div> </header> <main id="main" class="shell"> <article class="article-layout"><header class="article-heading"><a class="back-link" href="/posts/">← 모든 글</a><div class="post-labels"><a class="category-label" href="/posts/?category=%EA%B0%9C%EB%B0%9C%20%EA%B8%B0%EB%A1%9D">개발 기록</a></div><h1>천안 버스 ETA 프로젝트 ⑫ — 10초 간격으로는 부족한 호출 예산, 11초라면?</h1><p class="article-description">정류장 두 곳을 10분 동안 조회하는 계획을 세우고, 페이지 수와 재시도 설정에 따라 최대 호출량이 120회에서 480회까지 바뀌는 과정을 확인했습니다.</p><div class="post-meta"><span><time datetime="2026-12-31T00:00:00.000Z">2026.12.31</time></span><span class="meta-divider"></span><span>5분 읽기</span><span class="meta-divider"></span><span>NyanPunch</span></div></header> <div class="article-grid"><div><div class="prose"><p>정류장 두 곳을 10초마다 10분 동안 조회하면 60회차에 걸쳐 요청을 120번 보낸다. 오늘 쓸 수 있는 호출 예산이 448회라면 넉넉해 보인다. 그런데 프로젝트의 수집 계획 도구에 이 조건을 넣자 예산이 부족하다는 결과가 나왔다.</p>
+<p><a href="/posts/bus-eta-02-tago-collection/">2편</a>에서는 요청을 보내기 직전에 호출 예산을 예약하는 과정을 다뤘다. 이번에는 수집을 시작하기 전에 페이지 수와 재시도까지 고려해 몇 회차를 감당할 수 있는지 계산해 봤다.</p>
+<h2 id="448회는-어떻게-정했을까">448회는 어떻게 정했을까?</h2>
+<p>프로젝트 테스트에 있는 예시를 따라 하루 상한을 500회로 설정했다. 이미 사용한 2회를 빼고, 나중에 쓸 50회를 남기면 이번 계획에 쓸 수 있는 예산은 448회다. 여기서 500회는 실험을 위해 지정한 값이다. 실제 계정에 남은 한도는 조회하지 않았다.</p>
+<p>수집 시작과 동시에 첫 회차를 실행하고 10초마다 새 회차를 시작한다고 가정했다. 마지막 회차는 590초에 시작한다. 600초는 다음 10분 구간의 시작이므로 이번 계산에서는 제외한다.</p>
+<h2 id="한-회차에-두-번만-호출한다는-가정">한 회차에 두 번만 호출한다는 가정</h2>
+<p>정류장 한 곳의 응답이 두 페이지로 나뉘면 두 번째 페이지를 받기 위해 요청을 한 번 더 보내야 한다. 각 페이지에서 한 번씩 재시도를 허용하면 최초 요청까지 합쳐 페이지당 최대 두 번이다. 두 정류장 모두 같은 상황이라면 한 회차에 최대 여덟 번을 쓴다.</p>
+<p>오프라인으로 계획 함수를 실행해 페이지 상한과 재시도 횟수만 바꿔 봤다.</p>
+<table>
+<thead>
+<tr>
+<th>정류장당 최대 페이지</th>
+<th>페이지당 재시도</th>
+<th>60회차 최소 호출</th>
+<th>60회차 최대 호출</th>
+<th>예산 448회로 가능한 회차 수¹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0회</td>
+<td>120회</td>
+<td>120회</td>
+<td>224회차</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0회</td>
+<td>120회</td>
+<td>240회</td>
+<td>112회차</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1회</td>
+<td>120회</td>
+<td>480회</td>
+<td>56회차</td>
+</tr>
+</tbody>
+</table>
+<p>¹ 매 회차에 최대 호출량을 모두 쓴다고 가정하고 예산을 나눈 값이다.</p>
+<p>세 번째 설정에서도 첫 페이지에 응답이 다 들어오고 요청이 모두 성공하면 120회면 된다. 다만 계획 도구는 최대 호출량으로 실행 가능 여부를 판단한다. 60회차를 끝내려면 최대 32회가 더 필요해 이 설정에서는 수집 명령을 만들어 주지 않았다.</p>
+<h2 id="페이지와-재시도를-유지하고-1초-더-기다렸다">페이지와 재시도를 유지하고 1초 더 기다렸다</h2>
+<p>페이지 상한을 줄이면 뒤쪽 페이지에 있는 버스를 놓칠 수 있다. 재시도를 없애면 일시적인 요청 실패를 그 회차 안에서 만회할 기회가 사라진다. 두 설정을 유지하면서 수집 간격만 11초로 늘려 계산을 다시 실행했다.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>시작 시각  0초, 11초, 22초, …, 594초</span></span>
+<span class="line"><span>회차 수    55회</span></span>
+<span class="line"><span>최대 호출  55 × 2개 정류장 × 2페이지 × 2번 시도 = 440회</span></span></code></pre>
+<p>결과는 <code>plan_ready</code>였다. 예산이 8회 남으니 최대 한 회차를 더 감당할 여유가 생겼다. 대신 같은 10분 동안 정류장마다 관측 기회가 다섯 번씩 줄었다.</p>
+<h2 id="계획이-통과해도-확인할-것">계획이 통과해도 확인할 것</h2>
+<p>이번 실험에서는 TAGO를 호출하거나 DB에 예산을 예약하지 않았다. 계획을 세운 뒤 다른 수집기가 예산을 쓰면 실제로 시작할 때 남은 횟수가 달라질 수 있다. 요청이 길어지면 마지막 회차가 계획한 시각보다 늦어질 수도 있다.</p>
+<p><a href="/posts/bus-eta-10-tracking-evidence/">10편</a>에서 같은 값이 반복될 때는 관측 수가 늘어도 추적을 확정할 근거가 늘지 않는 경우를 봤다. 그래서 11초 간격을 실제로 적용할지 판단하려면 줄어든 다섯 번의 관측 기회가 어떤 차이를 만드는지 확인해야 한다. 두 간격으로 수집한 기록에서 버스 위치가 바뀌는 순간을 얼마나 자주 포착했는지 비교해 보고 싶다.</p>
+<h2 id="시리즈-이어-읽기">시리즈 이어 읽기</h2>
+<ol>
+<li><a href="/posts/bus-eta-01-project-introduction/">예측 모델보다 데이터 수집부터 시작한 이유</a></li>
+<li><a href="/posts/bus-eta-02-tago-collection/">TAGO 버스 도착정보 수집하기 — 호출 예산과 PostgreSQL 원본 저장</a></li>
+<li><a href="/posts/bus-eta-03-normalization-replay/">저장한 도착정보를 다시 실험하기 — 정규화와 오프라인 재생</a></li>
+<li><a href="/posts/bus-eta-04-vehicle-tracking/">차량 ID 없이 버스 관측을 연결하는 방법</a></li>
+<li><a href="/posts/bus-eta-05-tracking-evaluation/">같은 버스 관측을 3초와 2초로 재생하면 무엇이 달라질까?</a></li>
+<li><a href="/posts/bus-eta-06-ambiguous-observations/">두 버스의 도착정보가 같아지면 한 대로 봐도 될까?</a></li>
+<li><a href="/posts/bus-eta-07-observation-gap/">도착정보에서 사라진 버스는 언제까지 기다릴까?</a></li>
+<li><a href="/posts/bus-eta-08-metadata-version/">정류장 목록이 바뀌면 버스는 한 칸 앞으로 갈까?</a></li>
+<li><a href="/posts/bus-eta-09-position-jumps/">10초 만에 버스가 다섯 정류장을 건너뛰었다면?</a></li>
+<li><a href="/posts/bus-eta-10-tracking-evidence/">세 번 관측한 버스가 아직 임시 상태인 이유</a></li>
+<li><a href="/posts/bus-eta-11-bunching-candidates/">20초 차이로 도착한다는데 왜 몰림 후보가 아닐까?</a></li>
+<li><strong>10초 간격으로는 부족한 호출 예산, 11초라면?</strong> — 현재 글</li>
+</ol></div><div class="tag-list"><span>#bus-eta-predict</span><span>#TAGO</span><span>#데이터 수집</span><span>#호출 예산</span></div><div class="article-bottom"><a class="text-link" href="/posts/">← 글 목록으로</a><button id="copy-link" class="text-link" type="button">링크 복사 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></button><span id="copy-status" role="status" class="copy-status"></span></div></div> <aside class="toc"><p class="eyebrow">ON THIS PAGE</p><nav aria-label="글 목차"><a href="#448회는-어떻게-정했을까">448회는 어떻게 정했을까?</a><a href="#한-회차에-두-번만-호출한다는-가정">한 회차에 두 번만 호출한다는 가정</a><a href="#페이지와-재시도를-유지하고-1초-더-기다렸다">페이지와 재시도를 유지하고 1초 더 기다렸다</a><a href="#계획이-통과해도-확인할-것">계획이 통과해도 확인할 것</a><a href="#시리즈-이어-읽기">시리즈 이어 읽기</a></nav></aside></div> <section class="related-posts"><div class="section-heading"><h2>이런 기록도 있어요</h2></div><div class="related-grid"><a href="/posts/bus-eta-11-bunching-candidates/"><span class="category-label">개발 기록</span><h3>천안 버스 ETA 프로젝트 ⑪ — 20초 차이로 도착한다는데 왜 몰림 후보가 아닐까?</h3><span class="text-link">읽어보기 →</span></a><a href="/posts/bus-eta-10-tracking-evidence/"><span class="category-label">개발 기록</span><h3>천안 버스 ETA 프로젝트 ⑩ — 세 번 관측한 버스가 아직 임시 상태인 이유</h3><span class="text-link">읽어보기 →</span></a></div></section></article> <script type="module">document.querySelector("#copy-link")?.addEventListener("click",async()=>{const t=document.querySelector("#copy-status");try{await navigator.clipboard.writeText(location.href),t&&(t.textContent="링크를 복사했어요.")}catch{t&&(t.textContent="주소창의 링크를 복사해 주세요.")}});</script> </main> <footer class="site-footer shell"><a class="footer-brand" href="/">© 2026 NyanPunch<span class="brand-dot">.</span></a><span class="footer-note">조금씩 배우고, 꾸준히 기록하기.</span><nav aria-label="푸터"><a href="https://github.com/NyanPunch" target="_blank" rel="noopener noreferrer">GitHub <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a><a href="/privacy/">개인정보처리방침</a><a href="/rss.xml">RSS <span aria-hidden="true">↗</span></a></nav></footer> <script type="module">const e=document.querySelector("#theme-toggle"),a=()=>{const t=document.documentElement.dataset.theme==="dark";e?.setAttribute("aria-pressed",String(t)),e?.setAttribute("aria-label",t?"라이트 모드 켜기":"다크 모드 켜기")};a();e?.addEventListener("click",()=>{const t=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch{}a()});</script> </body> </html>
