@@ -59,3 +59,4 @@ cover: "/images/bus-eta.svg"
 10. [세 번 관측한 버스가 아직 임시 상태인 이유](/posts/bus-eta-10-tracking-evidence/)
 11. **20초 차이로 도착한다는데 왜 몰림 후보가 아닐까?** — 현재 글
 12. [10초 간격으로는 부족한 호출 예산, 11초라면?](/posts/bus-eta-12-collection-plan/)
+13. [천안 5번 버스 전 구간을 자동으로 수집하기](/posts/bus-eta-13-route-five-collection/)
