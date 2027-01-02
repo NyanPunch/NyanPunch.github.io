@@ -74,3 +74,4 @@ python -m bus_eta_predict.cli track-replay --summary-only
 11. [20초 차이로 도착한다는데 왜 몰림 후보가 아닐까?](/posts/bus-eta-11-bunching-candidates/)
 12. [10초 간격으로는 부족한 호출 예산, 11초라면?](/posts/bus-eta-12-collection-plan/)
 13. [천안 5번 버스 전 구간을 자동으로 수집하기](/posts/bus-eta-13-route-five-collection/)
+14. [같은 5번인데 왜 노선 ID를 따로 추적할까?](/posts/bus-eta-14-route-identity/)
